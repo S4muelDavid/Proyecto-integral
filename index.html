@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brentford Store — Panel de Control</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+  <!-- ══ LOGIN OVERLAY ══════════════════════════════════════ -->
+  <div id="login-overlay">
+    <div class="login-box">
+      <div class="login-logo">Brentford Store</div>
+      <div class="login-tagline">Gestión de tienda</div>
+
+      <div class="login-field">
+        <label>Usuario</label>
+        <input id="inp-user" type="text" placeholder="Nombre de usuario" autocomplete="off" />
+      </div>
+      <div class="login-field">
+        <label>Contraseña</label>
+        <input id="inp-pass" type="password" placeholder="••••••••" />
+      </div>
+      <div class="login-field">
+        <label>Rol</label>
+        <select id="inp-rol">
+          <option value="">Seleccionar rol…</option>
+          <option value="admin">Administrador</option>
+          <option value="cajero">Cajero</option>
+          <option value="bodega">Bodega</option>
+        </select>
+      </div>
+
+      <button class="login-btn" onclick="doLogin()">Ingresar</button>
+      <div class="login-error" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══════════════════════════════════════════ -->
+  <div id="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">Brent<span>ford</span> Store</div>
+
+      <nav class="nav-section" id="sidebar-nav">
+        <!-- Populated by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="doLogout()">↩ Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb">Panel de control</div>
+          <h1 class="page-title">Bienvenido<br>de <em>regreso</em></h1>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <div class="user-avatar" id="user-avatar">A</div>
+            <div class="user-info">
+              <div class="user-name" id="user-name-display">—</div>
+              <div class="user-role" id="user-role-display">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WELCOME CARD -->
+      <div class="welcome-card">
+        <div class="welcome-sup">Panel de control · Brentford</div>
+        <div class="welcome-heading" id="welcome-heading">Hola, <span id="welcome-name">Usuario</span></div>
+        <p class="welcome-para" id="welcome-para">—</p>
+        <div class="role-tag" id="role-tag">—</div>
+      </div>
+
+      <!-- PANELS -->
+      <div id="panel-inicio" class="content-panel">
+        <div class="section-title">Resumen del día</div>
+        <div class="cards-grid" id="stats-grid"></div>
+      </div>
+
+      <div id="panel-ventas" class="content-panel">
+        <div class="section-title">Registro de ventas</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Artículo</th>
+              <th>Total</th>
+              <th>Método</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0041</td>
+              <td>Valeria Moreno</td>
+              <td>Blazer Oversize Beige</td>
+              <td>$289.000</td>
+              <td>Tarjeta</td>
+              <td><span class="badge badge-green">Pagado</span></td>
+            </tr>
+            <tr>
+              <td>0042</td>
+              <td>Carlos Herrera</td>
+              <td>Jean Slim Dark</td>
+              <td>$145.000</td>
+              <td>Efectivo</td>
+              <td><span class="badge badge-green">Pagado</span></td>
+            </tr>
+            <tr>
+              <td>0043</td>
+              <td>Sofía Ramírez</td>
+              <td>Vestido Lino Blanco</td>
+              <td>$220.000</td>
+              <td>Nequi</td>
+              <td><span class="badge badge-yellow">Pendiente</span></td>
+            </tr>
+            <tr>
+              <td>0044</td>
+              <td>Andrés López</td>
+              <td>Camisa Oxford Azul</td>
+              <td>$98.000</td>
+              <td>Tarjeta</td>
+              <td><span class="badge badge-red">Anulado</span></td>
+            </tr>
+            <tr>
+              <td>0045</td>
+              <td>Mariana Duque</td>
+              <td>Falda Plisada Camel</td>
+              <td>$175.000</td>
+              <td>Efectivo</td>
+              <td><span class="badge badge-green">Pagado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="panel-stock" class="content-panel">
+        <div class="section-title">Inventario · Stock</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Tallas</th>
+              <th>Cantidad</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SKU-1021</td>
+              <td>Blazer Oversize Beige</td>
+              <td>Chaquetas</td>
+              <td>S / M / L</td>
+              <td>12</td>
+              <td><span class="badge badge-green">OK</span></td>
+            </tr>
+            <tr>
+              <td>SKU-1022</td>
+              <td>Jean Slim Dark</td>
+              <td>Pantalones</td>
+              <td>28–34</td>
+              <td>3</td>
+              <td><span class="badge badge-yellow">Bajo</span></td>
+            </tr>
+            <tr>
+              <td>SKU-1023</td>
+              <td>Vestido Lino Blanco</td>
+              <td>Vestidos</td>
+              <td>XS / S / M</td>
+              <td>0</td>
+              <td><span class="badge badge-red">Agotado</span></td>
+            </tr>
+            <tr>
+              <td>SKU-1024</td>
+              <td>Camisa Oxford Azul</td>
+              <td>Camisas</td>
+              <td>S / M / L / XL</td>
+              <td>28</td>
+              <td><span class="badge badge-green">OK</span></td>
+            </tr>
+            <tr>
+              <td>SKU-1025</td>
+              <td>Falda Plisada Camel</td>
+              <td>Faldas</td>
+              <td>XS / S / M / L</td>
+              <td>7</td>
+              <td><span class="badge badge-green">OK</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="panel-usuarios" class="content-panel">
+        <div class="section-title">Gestión de usuarios</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Rol</th>
+              <th>Último acceso</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>001</td>
+              <td>Alejandro Torres</td>
+              <td><span class="badge badge-blue">Admin</span></td>
+              <td>Hoy, 09:14</td>
+              <td><span class="badge badge-green">Activo</span></td>
+            </tr>
+            <tr>
+              <td>002</td>
+              <td>Daniela Ríos</td>
+              <td><span class="badge badge-yellow">Cajero</span></td>
+              <td>Hoy, 08:52</td>
+              <td><span class="badge badge-green">Activo</span></td>
+            </tr>
+            <tr>
+              <td>003</td>
+              <td>Mateo Gutiérrez</td>
+              <td><span class="badge badge-green">Bodega</span></td>
+              <td>Ayer, 17:30</td>
+              <td><span class="badge badge-green">Activo</span></td>
+            </tr>
+            <tr>
+              <td>004</td>
+              <td>Luciana Parra</td>
+              <td><span class="badge badge-yellow">Cajero</span></td>
+              <td>Hace 3 días</td>
+              <td><span class="badge badge-red">Inactivo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="panel-reportes" class="content-panel">
+        <div class="section-title">Reportes y analítica</div>
+        <div class="cards-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value">$4.2M</div>
+            <div class="stat-label">Ventas este mes</div>
+            <div class="stat-delta">▲ 12% vs mes anterior</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔄</div>
+            <div class="stat-value">68%</div>
+            <div class="stat-label">Tasa de recompra</div>
+            <div class="stat-delta">▲ 4% vs mes anterior</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-value">3</div>
+            <div class="stat-label">SKUs agotados</div>
+            <div class="stat-delta neg">▼ Requiere reposición</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value">214</div>
+            <div class="stat-label">Clientes únicos</div>
+            <div class="stat-delta">▲ 8% vs mes anterior</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-denied" class="content-panel">
+        <div class="access-denied">
+          <div class="lock">🔒</div>
+          <h3>Acceso restringido</h3>
+          <p>No tienes permisos para ver esta sección.<br>Contacta al administrador si necesitas acceso.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="javascript.js"></script>
+</body>
+
+</html>
